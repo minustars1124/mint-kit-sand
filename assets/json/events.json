@@ -2,6 +2,30 @@
   "items": [
     {
       "type": "live",
+      "date": "2026/08/15（土）",
+      "name": "J-COSMOS",
+      "place": "下北沢Laguna",
+      "openTime": "17:00",
+      "startTime": "17:00",
+      "performers": ["Pleco", "ICE CREAM TEAM", "SATUGAIZ", "大丈夫音楽", "小方俊也（DJ）", "Masayoshi Kimura（DJ）"],
+      "advancePrice": 3000,
+      "sameDayPrice": 3500,
+      "link": "http://s-laguna.jp/schedule/2026/8/"
+    },
+    {
+      "type": "live",
+      "date": "2026/06/07（日）",
+      "name": "てふてふの留場",
+      "place": "池袋hoteyes",
+      "openTime": "18:15",
+      "startTime": "18:30",
+      "performers": ["ひらぐり・ひらり", "二宮奈都記", "阪上堅汰", "神﨑虎汰郎"],
+      "advancePrice": 3000,
+      "sameDayPrice": 3000,
+      "link": "https://x.com/imitation_hiend/status/2055920523742429299"
+    },
+    {
+      "type": "live",
       "date": "2025/09/05（金）",
       "name": "whirlpool #1",
       "place": "柴崎mod",
