@@ -3,8 +3,8 @@
 新宿発渋谷系アイドルポップロックシューゲイザーバンド Mint kit sand の公式サイト( https://mintkitsand.com )を管理するレポジトリです。
 
 ## 環境
-* Nuxt3 (Vue3 + Nuxt.js)
-* node.js
+* Nuxt4 (Vue3 + Nuxt.js)
+* node.js（22.22.3 以上の 22 系、または 24.15 以上）
 * VSCode
 
 ## 何故 Nuxt にしたのか
