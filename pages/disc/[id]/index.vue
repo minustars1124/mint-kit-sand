@@ -1,41 +1,6 @@
 <script setup lang="ts">
 import images from '@/lib/images';
 import DiscList from '@/assets/json/discs.json';
-const disc = ref<Disc>();
-const src = ref<string>();
-const alt = ref<string>();
-useHead({
-  title: 'Release',
-  meta: [
-    {
-      name: 'title',
-      content: 'Mint kit sand Official Website'
-    },
-    {
-      name: 'keyword',
-      content: '渋谷系,アイドル,ポップス,ロック,シューゲイザー'
-    },
-    {
-      name: 'viewport',
-      content: 'width=device-width,initial-scale=1.0'
-    }
-  ]
-});
-useSeoMeta({
-  title: 'Mint kit sand Official Website',
-  description: '新宿発渋谷系アイドルポップロックシューゲイザーバンドMint kit sand（ミント・キット・サンド）の公式ウェブサイトです。バンド活動の最新情報を発信しています。',
-  ogSiteName: 'Mint kit sand Official Website',
-  ogUrl: 'https://mintkitsand.com/',
-  ogType: 'article',
-  ogTitle: 'Mint kit sandのリリースした楽曲',
-  ogDescription: '新宿発渋谷系アイドルポップロックシューゲイザーバンドMint kit sand（ミント・キット・サンド）の公式ウェブサイトです。バンド活動の最新情報を発信しています。',
-  ogImage: 'https://mintkitsand.com/static/images/logo.png',
-  twitterCard: 'summary_large_image',
-  twitterImage: 'https://mintkitsand.com/static/images/logo.png',
-  twitterSite: '@Mintkitsand',
-  twitterTitle: 'Mint kit sandのリリースした楽曲',
-  twitterDescription: '新宿発渋谷系アイドルポップロックシューゲイザーバンドMint kit sand（ミント・キット・サンド）の公式ウェブサイトです。バンド活動の最新情報を発信しています。',
-});
 interface Person {
   name: string,
   link?: string,
@@ -66,21 +31,24 @@ const discList: Array<Disc> = DiscList.items;
 const click = (url: string) => {
   window.open(url, '_blank');
 }
-const router = useRouter();
 
-onMounted(() => {
-  const idList = discList.map(disc => disc.id);
-  if (!idList.some(id => route.params.id)) {
-    navigateTo('/disc');
-  }
-  disc.value = discList.find(disc => route.params.id === disc.id)!;
-  src.value =  images[disc.value.id];
-  alt.value = disc.value?.title + "ジャケット";
+const disc = discList.find(disc => route.params.id === disc.id)!;
+if (!disc) {
+  throw createError({ statusCode: 404, statusMessage: 'Not Found', fatal: true });
+}
+const src = images[disc.id];
+const alt = disc.title + "ジャケット";
+
+usePageSeo({
+  path: `/disc/${disc.id}/`,
+  title: `${disc.title}（${disc.release}）`,
+  ogTitle: `Mint kit sand ${disc.release}「${disc.title}」`,
+  description: `Mint kit sand（ミント・キット・サンド）の${disc.release}「${disc.title}」の作品情報です。収録曲は${disc.tracks.map(track => `「${track}」`).join('')}です。${disc.detail}。`,
 });
 </script>
 
 <template>
-  <div v-if="disc" class="disc-id-index">
+  <div class="disc-id-index">
     <section class="disc-id-index__introduction">
       <h1 class="disc-id-index__introduction--title">Discography</h1>
     </section>
