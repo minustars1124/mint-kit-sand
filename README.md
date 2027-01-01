@@ -26,6 +26,11 @@ assets/json 以下にあるファイルの上に json 形式でデータを追�
 * news.json
   * ある程度の情報が溜まったら古いものを削除する
 
+## ページを追加するには
+* ページ内で usePageSeo（composables/usePageSeo.ts）を呼び、タイトルや説明文を設定する
+* server/routes/sitemap.xml.ts の PAGES にパスを追加する
+  * 作品詳細（disc/[id]）は discs.json から自動で追加されるため不要
+
 ## 今後やりたいこと
 * イベント情報の充実
   * 過去に参加したイベントとかフライヤーとか乗せたい

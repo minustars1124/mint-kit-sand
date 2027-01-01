@@ -8,6 +8,9 @@ interface Disc {
 export default defineNuxtConfig({
   app: {
     head: {
+      htmlAttrs: {
+        lang: 'ja'
+      },
       link: [{
         rel: 'icon',
         href: '/favicon.ico'
@@ -19,13 +22,18 @@ export default defineNuxtConfig({
     '~/assets/css/style.css'
   ],
   devtools: { enabled: true },
-  hooks: {
-    // 動的ルーティングを行っている disc/[id] の静的ファイル生成を実施
-    async "nitro:config"(nitroConfig) {
-      if (nitroConfig.prerender?.routes == undefined) {
-        return;
+  experimental: {
+    defaults: {
+      nuxtLink: {
+        // サーバー側で末尾に / を付けた URL へ転送されるため、リンクも合わせる
+        trailingSlash: 'append'
       }
-      nitroConfig.prerender.routes = discList.map(disc => '/disc/' + disc.id);
+    }
+  },
+  nitro: {
+    prerender: {
+      // 動的ルーティングを行っている disc/[id] と sitemap.xml の静的ファイル生成を実施
+      routes: [...discList.map(disc => '/disc/' + disc.id), '/sitemap.xml']
     }
   }
 })
