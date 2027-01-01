@@ -21,6 +21,8 @@ assets/json 以下にあるファイルの上に json 形式でデータを追�
 * events.json
   * type が live か distribution かで指定するプロパティが異なる
   * link は任意だがあると詳細ボタンが表示される
+* posts.json
+  * Contact に埋め込む X のポストの url と、読み込めなかった場合に表示するリンクの text を指定する
 * news.json
   * ある程度の情報が溜まったら古いものを削除する
 
