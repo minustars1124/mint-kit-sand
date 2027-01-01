@@ -35,10 +35,6 @@ const alt = computed<string>(() => {
 const click = (url: string) => {
   window.open(url, '_blank');
 }
-const router = useRouter();
-const link = () => {
-  router.push('/disc/' + props.id);
-}
 </script>
 
 <template>
@@ -92,9 +88,9 @@ const link = () => {
           </button>
         </div>
       </div>
-      <button @click="link" class="disc-information__info--button">
+      <NuxtLink :to="`/disc/${props.id}`" class="disc-information__info--button">
         詳細
-      </button>
+      </NuxtLink>
     </div>
   </div>
 </template>
@@ -129,6 +125,8 @@ const link = () => {
       gap: 4px;
     }
     &--button {
+      padding: 1px 6px;
+      text-decoration: none;
       color: var(--white);
       background-color: var(--primary-color);
       border: none;
